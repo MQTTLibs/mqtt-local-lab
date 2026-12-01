@@ -1,0 +1,13 @@
+services:
+  broker:
+    image: eclipse-mosquitto:2.0.23
+    ports:
+      - "127.0.0.1:1883:1883"
+    volumes:
+      - ./mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+    healthcheck:
+      test: ["CMD", "mosquitto_pub", "-h", "localhost", "-t", "lab/health", "-m", "ok"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+    restart: "no"
